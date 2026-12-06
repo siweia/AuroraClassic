@@ -203,6 +203,32 @@ local function reskinRankBar(rankBar)
 	B.ReskinArrow(rankBar.ExpansionDropdownButton, "down")
 end
 
+local function reskinRecipeHeader(header)
+	if not header.CollapseButton or header.styled then return end
+
+	header:GetNormalTexture():SetAlpha(0)
+	local bg = B.CreateBDFrame(header, .25)
+	bg:SetInside()
+	local highlight = header:GetHighlightTexture()
+	highlight:SetColorTexture(1, 1, 1, .25)
+	highlight:SetInside(bg)
+	header.styled = true
+end
+
+local function reskinRecipeList(list)
+	B.StripTextures(list)
+	B.ReskinTrimScroll(list.ScrollBar)
+	list.BackgroundNineSlice:Hide()
+	B.CreateBDFrame(list, .25):SetInside()
+	B.ReskinEditBox(list.SearchBox)
+	B.ReskinFilterButton(list.FilterDropdown)
+
+	list.ScrollBox:ForEachFrame(reskinRecipeHeader)
+	list.ScrollBox:RegisterCallback(ScrollBoxListMixin.Event.OnInitializedFrame, function(_, header)
+		reskinRecipeHeader(header)
+	end)
+end
+
 C.themes["Blizzard_Professions"] = function()
 	local frame = ProfessionsFrame
 	local craftingPage = ProfessionsFrame.CraftingPage
@@ -244,13 +270,7 @@ C.themes["Blizzard_Professions"] = function()
 		end
 	end
 
-	local recipeList = craftingPage.RecipeList
-	B.StripTextures(recipeList)
-	B.ReskinTrimScroll(recipeList.ScrollBar)
-	if recipeList.BackgroundNineSlice then recipeList.BackgroundNineSlice:Hide() end -- in case blizz rename
-	B.CreateBDFrame(recipeList, .25):SetInside()
-	B.ReskinEditBox(recipeList.SearchBox)
-	B.ReskinFilterButton(recipeList.FilterDropdown)
+	reskinRecipeList(craftingPage.RecipeList)
 
 	local form = craftingPage.SchematicForm
 	B.StripTextures(form)
@@ -311,13 +331,7 @@ C.themes["Blizzard_Professions"] = function()
 	B.Reskin(browseFrame.FavoritesSearchButton)
 	browseFrame.FavoritesSearchButton:SetSize(22, 22)
 
-	local recipeList = browseFrame.RecipeList
-	B.StripTextures(recipeList)
-	B.ReskinTrimScroll(recipeList.ScrollBar)
-	if recipeList.BackgroundNineSlice then recipeList.BackgroundNineSlice:Hide() end -- in case blizz rename
-	B.CreateBDFrame(recipeList, .25):SetInside()
-	B.ReskinEditBox(recipeList.SearchBox)
-	B.ReskinFilterButton(recipeList.FilterDropdown)
+	reskinRecipeList(browseFrame.RecipeList)
 
 	B.ReskinTab(browseFrame.PublicOrdersButton)
 	B.ReskinTab(browseFrame.GuildOrdersButton)
