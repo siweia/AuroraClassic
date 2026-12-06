@@ -169,8 +169,6 @@ C.themes["Blizzard_CooldownViewer"] = function()
 					local cooldown = itemFrame.Cooldown
 					if cooldown then
 						cooldown:SetInside(icon.bg)
-						cooldown:SetDrawEdge(false)
-						cooldown:SetDrawSwipe(true)
 						cooldown:SetSwipeTexture(DB.bdTex)
 					end
 
