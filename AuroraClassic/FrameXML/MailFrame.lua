@@ -59,7 +59,7 @@ tinsert(C.defaultThemes, function()
 
 	for _, button in pairs({OpenMailLetterButton, OpenMailMoneyButton}) do
 		B.StripTextures(button)
-		button.icon:SetTexCoord(texL, texR, texT, texB)
+		B.CropItemIcon(button)
 		button:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
 		B.CreateBDFrame(button)
 	end
@@ -97,7 +97,7 @@ tinsert(C.defaultThemes, function()
 		local button = _G["OpenMailAttachmentButton"..i]
 		B.StripTextures(button)
 		button:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
-		button.icon:SetTexCoord(texL, texR, texT, texB)
+		B.CropItemIcon(button)
 		button.bg = B.CreateBDFrame(button, .25)
 		B.ReskinIconBorder(button.IconBorder)
 	end

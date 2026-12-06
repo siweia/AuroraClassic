@@ -5,7 +5,7 @@ local flyoutFrame
 
 local function reskinFlyoutButton(button)
 	if not button.styled then
-		button.bg = B.ReskinIcon(button.Icon)
+		button.bg = B.ReskinItemIcon(button)
 		button:SetNormalTexture(0)
 		button:SetPushedTexture(0)
 		button:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
@@ -68,7 +68,7 @@ end
 
 local function reskinSlotButton(button)
 	if button and not button.styled then
-		button.bg = B.ReskinIcon(button.Icon)
+		button.bg = B.ReskinItemIcon(button)
 		B.ReskinIconBorder(button.IconBorder, true, true)
 		if button.SlotBackground then
 			button.SlotBackground:Hide()
@@ -92,7 +92,7 @@ local function reskinQualityContainer(container)
 	button:SetNormalTexture(0)
 	button:SetPushedTexture(0)
 	button:SetHighlightTexture(0)
-	button.bg = B.ReskinIcon(button.Icon)
+	button.bg = B.ReskinItemIcon(button)
 	B.ReskinIconBorder(button.IconBorder, true)
 	reskinArrowInput(container.EditBox)
 end
@@ -161,8 +161,7 @@ local function reskinOutputButtons(self)
 				item:SetPushedTexture(0)
 				item:SetHighlightTexture(0)
 
-				local icon = item:GetRegions()
-				item.bg = B.ReskinIcon(icon)
+				item.bg = B.ReskinItemIcon(item)
 				B.ReskinIconBorder(item.IconBorder, true)
 				itemContainer.CritFrame:SetAlpha(0)
 				itemContainer.BorderFrame:Hide()
@@ -238,7 +237,7 @@ C.themes["Blizzard_Professions"] = function()
 	for _, name in pairs(slots) do
 		local button = craftingPage[name]
 		if button then
-			button.bg = B.ReskinIcon(button.icon)
+			button.bg = B.ReskinItemIcon(button)
 			B.ReskinIconBorder(button.IconBorder)
 			button:SetNormalTexture(0)
 			button:SetPushedTexture(0)
@@ -389,7 +388,7 @@ C.themes["Blizzard_Professions"] = function()
 		local function handleRewardButton(button)
 			if not button then return end
 			B.StripTextures(button)
-			button.bg = B.ReskinIcon(button.Icon)
+			button.bg = B.ReskinItemIcon(button)
 			B.ReskinIconBorder(button.IconBorder, true, true)
 		end
 		handleRewardButton(rewardsFrame.RewardItem1)

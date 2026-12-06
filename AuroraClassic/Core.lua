@@ -272,6 +272,54 @@ do
 		return bg
 	end
 
+	local function cropItemTexture(icon)
+		local atlas = icon:GetAtlas()
+		if B:NotSecretValue(atlas) and not atlas then
+			icon:SetTexCoord(x1, x2, y1, y2)
+		end
+	end
+
+	local function restoreItemCrop(icon, ...)
+		-- SetItemButtonTexture resets file textures to this rectangle. Leave atlas and custom coordinates alone.
+		if select("#", ...) ~= 4 or not canaccessallvalues(...) then return end
+		local left, right, top, bottom = ...
+		if left == 0 and right == 1 and top == 0 and bottom == 1 then
+			cropItemTexture(icon)
+		end
+	end
+
+	local function removeItemMask(texture, mask)
+		if not texture then return end
+		for i = 1, texture:GetNumMaskTextures() do
+			if texture:GetMaskTexture(i) == mask then
+				texture:RemoveMaskTexture(mask)
+				return
+			end
+		end
+	end
+
+	function B:CropItemIcon()
+		local icon = GetItemButtonIconTexture(self)
+		if not icon.__auroraItemCrop then
+			if self.Mask then
+				-- ItemButtonMixin:PostOnLoad shares this mask across three textures.
+				removeItemMask(icon, self.Mask)
+				removeItemMask(self:GetNormalTexture(), self.Mask)
+				removeItemMask(self:GetPushedTexture(), self.Mask)
+			end
+			hooksecurefunc(icon, "SetTexCoord", restoreItemCrop)
+			icon.__auroraItemCrop = true
+		end
+		cropItemTexture(icon)
+		return icon
+	end
+
+	function B:ReskinItemIcon(shadow)
+		local bg = B.CreateBDFrame(B.CropItemIcon(self), .25)
+		if shadow then B.CreateSD(bg) end
+		return bg
+	end
+
 	local AtlasToQuality = {
 		["error"] = 99,
 		["uncollected"] = Enum.ItemQuality.Poor,

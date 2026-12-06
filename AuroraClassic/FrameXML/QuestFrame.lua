@@ -39,7 +39,7 @@ tinsert(C.defaultThemes, function()
 	for i = 1, MAX_REQUIRED_ITEMS do
 		local button = _G["QuestProgressItem"..i]
 		button.NameFrame:Hide()
-		button.bg = B.ReskinIcon(button.Icon)
+		button.bg = B.ReskinItemIcon(button)
 		button.Icon.__owner = button
 		hooksecurefunc(button.Icon, "SetTexture", UpdateProgressItemQuality)
 

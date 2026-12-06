@@ -1,5 +1,5 @@
 local _, ns = ...
-local B, C, L, DB = unpack(ns)
+local B, C = unpack(ns)
 
 tinsert(C.defaultThemes, function()
 	TradePlayerEnchantInset:Hide()
@@ -38,11 +38,10 @@ tinsert(C.defaultThemes, function()
 		local hl = bu:GetHighlightTexture()
 		hl:SetColorTexture(1, 1, 1, .25)
 		hl:SetInside()
-		bu.icon:SetTexCoord(unpack(DB.TexCoord))
 		bu.icon:SetInside()
 		bu.IconOverlay:SetInside()
 		bu.IconOverlay2:SetInside()
-		bu.bg = B.CreateBDFrame(bu.icon, .25)
+		bu.bg = B.ReskinItemIcon(bu)
 		B.ReskinIconBorder(bu.IconBorder)
 	end
 

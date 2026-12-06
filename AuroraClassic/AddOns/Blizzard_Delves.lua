@@ -63,7 +63,7 @@ local function handleReward(rewardFrame)
 	if not rewardFrame.bg then
 		B.CreateBDFrame(rewardFrame, .25)
 		rewardFrame.NameFrame:SetAlpha(0)
-		rewardFrame.bg = B.ReskinIcon(rewardFrame.Icon)
+		rewardFrame.bg = B.ReskinItemIcon(rewardFrame)
 		B.ReskinIconBorder(rewardFrame.IconBorder, true)
 	end
 end

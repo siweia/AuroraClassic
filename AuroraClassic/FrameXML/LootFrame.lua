@@ -39,7 +39,7 @@ tinsert(C.defaultThemes, function()
 			local pushedFrame = button.PushedNameFrame
 			if item and not button.styled then
 				B.StripTextures(item, 1)
-				item.bg = B.ReskinIcon(item.icon)
+				item.bg = B.ReskinItemIcon(item)
 				item.bg:SetFrameLevel(item.bg:GetFrameLevel() + 1)
 				B.ReskinIconBorder(item.IconBorder, true)
 

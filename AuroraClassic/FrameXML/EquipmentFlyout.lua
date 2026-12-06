@@ -8,7 +8,7 @@ tinsert(C.defaultThemes, function()
 		button:SetNormalTexture(0)
 		button:SetPushedTexture(0)
 		button:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
-		button.bg = B.ReskinIcon(button.icon)
+		button.bg = B.ReskinItemIcon(button)
 		B.ReskinIconBorder(button.IconBorder)
 	end)
 

@@ -1,5 +1,5 @@
 local _, ns = ...
-local B, C, L, DB = unpack(ns)
+local B, C = unpack(ns)
 
 C.themes["Blizzard_ItemSocketingUI"] = function()
 	local GemTypeInfo = {
@@ -29,8 +29,7 @@ C.themes["Blizzard_ItemSocketingUI"] = function()
 		B.StripTextures(socket)
 		socket:SetPushedTexture(0)
 		socket:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
-		socket.Icon:SetTexCoord(unpack(DB.TexCoord))
-		socket.bg = B.ReskinIcon(socket.Icon)
+		socket.bg = B.ReskinItemIcon(socket)
 
 		socket.Shine:ClearAllPoints()
 		socket.Shine:SetOutside()

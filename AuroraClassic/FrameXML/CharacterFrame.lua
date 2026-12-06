@@ -135,9 +135,8 @@ tinsert(C.defaultThemes, function()
 		local cooldown = _G["Character"..slots[i].."SlotCooldown"]
 
 		B.StripTextures(slot)
-		slot.icon:SetTexCoord(unpack(DB.TexCoord))
 		slot.icon:SetInside()
-		slot.bg = B.CreateBDFrame(slot.icon, .25)
+		slot.bg = B.ReskinItemIcon(slot)
 		slot.bg:SetFrameLevel(3) -- higher than portrait
 		cooldown:SetInside()
 

@@ -19,7 +19,7 @@ local function reskinSellPanel(frame)
 	itemButton:SetPushedTexture(0)
 	itemButton.Highlight:SetColorTexture(1, 1, 1, .25)
 	itemButton.Highlight:SetAllPoints(itemButton.Icon)
-	itemButton.bg = B.ReskinIcon(itemButton.Icon)
+	itemButton.bg = B.ReskinItemIcon(itemButton)
 	B.ReskinIconBorder(itemButton.IconBorder)
 
 	B.ReskinInput(frame.QuantityInput.InputBox)
@@ -120,7 +120,7 @@ local function reskinItemDisplay(itemDisplay, needInit)
 		itemButton.CircleMask:Hide()
 		itemButton.useCircularIconBorder = true
 	end
-	itemButton.bg = B.ReskinIcon(itemButton.Icon)
+	itemButton.bg = B.ReskinItemIcon(itemButton)
 	B.ReskinIconBorder(itemButton.IconBorder, needInit)
 
 	local hl = itemButton:GetHighlightTexture()

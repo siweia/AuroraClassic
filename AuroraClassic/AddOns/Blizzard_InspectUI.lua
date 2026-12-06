@@ -1,5 +1,5 @@
 local _, ns = ...
-local B, C, L, DB = unpack(ns)
+local B, C = unpack(ns)
 
 C.themes["Blizzard_InspectUI"] = function()
 	B.StripTextures(InspectModelFrame, true)
@@ -20,9 +20,8 @@ C.themes["Blizzard_InspectUI"] = function()
 	for i = 1, #slots do
 		local slot = _G["Inspect"..slots[i].."Slot"]
 		B.StripTextures(slot)
-		slot.icon:SetTexCoord(unpack(DB.TexCoord))
 		slot.icon:SetInside()
-		slot.bg = B.CreateBDFrame(slot.icon, .25)
+		slot.bg = B.ReskinItemIcon(slot)
 		slot:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
 		B.ReskinIconBorder(slot.IconBorder)
 		slot.IconOverlay:SetAtlas("CosmeticIconFrame")

@@ -56,7 +56,7 @@ tinsert(C.defaultThemes, function()
 			local item = button.Item
 			if item then
 				B.StripTextures(item, 1)
-				item.bg = B.ReskinIcon(item.icon)
+				item.bg = B.ReskinItemIcon(item)
 				item.bg:SetFrameLevel(item.bg:GetFrameLevel() + 1)
 				B.ReskinIconBorder(item.IconBorder, true)
 				item.IconOverlay:SetAlpha(0)
