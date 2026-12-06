@@ -283,6 +283,7 @@ C.themes["Blizzard_Professions"] = function()
 	reskinRankBar(rankBar)
 
 	B.ReskinArrow(craftingPage.LinkButton, "right")
+	craftingPage.LinkButton.Icon:SetAlpha(0)
 	craftingPage.LinkButton:SetSize(20, 20)
 	craftingPage.LinkButton:SetPoint("LEFT", rankBar.Fill, "RIGHT", 3, 0)
 
