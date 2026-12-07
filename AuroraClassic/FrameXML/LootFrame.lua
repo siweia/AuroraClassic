@@ -38,8 +38,9 @@ tinsert(C.defaultThemes, function()
 			local questTexture = button.IconQuestTexture
 			local pushedFrame = button.PushedNameFrame
 			if item and not button.styled then
-				B.StripTextures(item, 1)
-				item.bg = B.ReskinIcon(item.icon)
+				item:GetNormalTexture():SetAlpha(0)
+				item:SetPushedTexture(0)
+				item.bg = B.ReskinItemIcon(item)
 				item.bg:SetFrameLevel(item.bg:GetFrameLevel() + 1)
 				B.ReskinIconBorder(item.IconBorder, true)
 

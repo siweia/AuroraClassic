@@ -1,5 +1,5 @@
 local _, ns = ...
-local B, C, L, DB = unpack(ns)
+local B, C = unpack(ns)
 
 tinsert(C.defaultThemes, function()
 	TradePlayerEnchantInset:Hide()
@@ -20,14 +20,17 @@ tinsert(C.defaultThemes, function()
 	B.Reskin(TradeFrameTradeButton)
 	B.Reskin(TradeFrameCancelButton)
 
+	-- Blizzard marks this frame forbidden during OnLoad; keep the legacy skin inactive.
+	--[[
 	if not TradePlayerInputMoneyFrame:IsForbidden() then
 		B.ReskinInput(TradePlayerInputMoneyFrameGold)
 		B.ReskinInput(TradePlayerInputMoneyFrameSilver)
 		B.ReskinInput(TradePlayerInputMoneyFrameCopper)
-	
+
 		TradePlayerInputMoneyFrameSilver:SetPoint("LEFT", TradePlayerInputMoneyFrameGold, "RIGHT", 1, 0)
 		TradePlayerInputMoneyFrameCopper:SetPoint("LEFT", TradePlayerInputMoneyFrameSilver, "RIGHT", 1, 0)
 	end
+	]]
 
 	local function reskinButton(bu)
 		bu:SetNormalTexture(0)
@@ -35,11 +38,10 @@ tinsert(C.defaultThemes, function()
 		local hl = bu:GetHighlightTexture()
 		hl:SetColorTexture(1, 1, 1, .25)
 		hl:SetInside()
-		bu.icon:SetTexCoord(unpack(DB.TexCoord))
 		bu.icon:SetInside()
 		bu.IconOverlay:SetInside()
 		bu.IconOverlay2:SetInside()
-		bu.bg = B.CreateBDFrame(bu.icon, .25)
+		bu.bg = B.ReskinItemIcon(bu)
 		B.ReskinIconBorder(bu.IconBorder)
 	end
 

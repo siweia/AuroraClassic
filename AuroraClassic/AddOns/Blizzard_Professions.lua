@@ -5,7 +5,7 @@ local flyoutFrame
 
 local function reskinFlyoutButton(button)
 	if not button.styled then
-		button.bg = B.ReskinIcon(button.Icon)
+		button.bg = B.ReskinItemIcon(button)
 		button:SetNormalTexture(0)
 		button:SetPushedTexture(0)
 		button:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
@@ -68,7 +68,7 @@ end
 
 local function reskinSlotButton(button)
 	if button and not button.styled then
-		button.bg = B.ReskinIcon(button.Icon)
+		button.bg = B.ReskinItemIcon(button)
 		B.ReskinIconBorder(button.IconBorder, true, true)
 		if button.SlotBackground then
 			button.SlotBackground:Hide()
@@ -92,7 +92,7 @@ local function reskinQualityContainer(container)
 	button:SetNormalTexture(0)
 	button:SetPushedTexture(0)
 	button:SetHighlightTexture(0)
-	button.bg = B.ReskinIcon(button.Icon)
+	button.bg = B.ReskinItemIcon(button)
 	B.ReskinIconBorder(button.IconBorder, true)
 	reskinArrowInput(container.EditBox)
 end
@@ -161,22 +161,13 @@ local function reskinOutputButtons(self)
 				item:SetPushedTexture(0)
 				item:SetHighlightTexture(0)
 
-				local icon = item:GetRegions()
-				item.bg = B.ReskinIcon(icon)
+				item.bg = B.ReskinItemIcon(item)
 				B.ReskinIconBorder(item.IconBorder, true)
 				itemContainer.CritFrame:SetAlpha(0)
 				itemContainer.BorderFrame:Hide()
 				itemContainer.HighlightNameFrame:SetAlpha(0)
 				itemContainer.PushedNameFrame:SetAlpha(0)
 				itemContainer.bg = B.CreateBDFrame(itemContainer.HighlightNameFrame, .25)
-			end
-
-			local bonus = child.CreationBonus
-			if bonus then
-				local item = bonus.Item
-				B.StripTextures(item, 1)
-				local icon = item:GetRegions()
-				B.ReskinIcon(icon)
 			end
 
 			child.styled = true
@@ -210,6 +201,32 @@ local function reskinRankBar(rankBar)
 	rankBar.Rank.Text:SetFontObject(Game12Font)
 	B.CreateBDFrame(rankBar.Fill, 1)
 	B.ReskinArrow(rankBar.ExpansionDropdownButton, "down")
+end
+
+local function reskinRecipeHeader(header)
+	if not header.CollapseButton or header.styled then return end
+
+	header:GetNormalTexture():SetAlpha(0)
+	local bg = B.CreateBDFrame(header, .25)
+	bg:SetInside()
+	local highlight = header:GetHighlightTexture()
+	highlight:SetColorTexture(1, 1, 1, .25)
+	highlight:SetInside(bg)
+	header.styled = true
+end
+
+local function reskinRecipeList(list)
+	B.StripTextures(list)
+	B.ReskinTrimScroll(list.ScrollBar)
+	list.BackgroundNineSlice:Hide()
+	B.CreateBDFrame(list, .25):SetInside()
+	B.ReskinEditBox(list.SearchBox)
+	B.ReskinFilterButton(list.FilterDropdown)
+
+	list.ScrollBox:ForEachFrame(reskinRecipeHeader)
+	list.ScrollBox:RegisterCallback(ScrollBoxListMixin.Event.OnInitializedFrame, function(_, header)
+		reskinRecipeHeader(header)
+	end)
 end
 
 C.themes["Blizzard_Professions"] = function()
@@ -246,20 +263,14 @@ C.themes["Blizzard_Professions"] = function()
 	for _, name in pairs(slots) do
 		local button = craftingPage[name]
 		if button then
-			button.bg = B.ReskinIcon(button.icon)
+			button.bg = B.ReskinItemIcon(button)
 			B.ReskinIconBorder(button.IconBorder)
 			button:SetNormalTexture(0)
 			button:SetPushedTexture(0)
 		end
 	end
 
-	local recipeList = craftingPage.RecipeList
-	B.StripTextures(recipeList)
-	B.ReskinTrimScroll(recipeList.ScrollBar)
-	if recipeList.BackgroundNineSlice then recipeList.BackgroundNineSlice:Hide() end -- in case blizz rename
-	B.CreateBDFrame(recipeList, .25):SetInside()
-	B.ReskinEditBox(recipeList.SearchBox)
-	B.ReskinFilterButton(recipeList.FilterDropdown)
+	reskinRecipeList(craftingPage.RecipeList)
 
 	local form = craftingPage.SchematicForm
 	B.StripTextures(form)
@@ -272,6 +283,7 @@ C.themes["Blizzard_Professions"] = function()
 	reskinRankBar(rankBar)
 
 	B.ReskinArrow(craftingPage.LinkButton, "right")
+	craftingPage.LinkButton.Icon:SetAlpha(0)
 	craftingPage.LinkButton:SetSize(20, 20)
 	craftingPage.LinkButton:SetPoint("LEFT", rankBar.Fill, "RIGHT", 3, 0)
 
@@ -320,13 +332,7 @@ C.themes["Blizzard_Professions"] = function()
 	B.Reskin(browseFrame.FavoritesSearchButton)
 	browseFrame.FavoritesSearchButton:SetSize(22, 22)
 
-	local recipeList = browseFrame.RecipeList
-	B.StripTextures(recipeList)
-	B.ReskinTrimScroll(recipeList.ScrollBar)
-	if recipeList.BackgroundNineSlice then recipeList.BackgroundNineSlice:Hide() end -- in case blizz rename
-	B.CreateBDFrame(recipeList, .25):SetInside()
-	B.ReskinEditBox(recipeList.SearchBox)
-	B.ReskinFilterButton(recipeList.FilterDropdown)
+	reskinRecipeList(browseFrame.RecipeList)
 
 	B.ReskinTab(browseFrame.PublicOrdersButton)
 	B.ReskinTab(browseFrame.GuildOrdersButton)
@@ -397,7 +403,7 @@ C.themes["Blizzard_Professions"] = function()
 		local function handleRewardButton(button)
 			if not button then return end
 			B.StripTextures(button)
-			button.bg = B.ReskinIcon(button.Icon)
+			button.bg = B.ReskinItemIcon(button)
 			B.ReskinIconBorder(button.IconBorder, true, true)
 		end
 		handleRewardButton(rewardsFrame.RewardItem1)

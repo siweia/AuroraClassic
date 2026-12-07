@@ -27,7 +27,6 @@ tinsert(C.defaultThemes, function()
 		local frame = _G["StaticPopup"..i]
 		local itemFrame = frame.ItemFrame
 		local bu = itemFrame.Item
-		local icon = _G["StaticPopup"..i.."IconTexture"]
 		local close = _G["StaticPopup"..i.."CloseButton"]
 
 		local gold = _G["StaticPopup"..i.."MoneyInputFrameGold"]
@@ -42,7 +41,7 @@ tinsert(C.defaultThemes, function()
 			bu:SetNormalTexture(0)
 			bu:SetHighlightTexture(0)
 			bu:SetPushedTexture(0)
-			bu.bg = B.ReskinIcon(icon)
+			bu.bg = B.ReskinItemIcon(bu)
 			B.ReskinIconBorder(bu.IconBorder)
 
 			local bg = B.CreateBDFrame(bu, .25)

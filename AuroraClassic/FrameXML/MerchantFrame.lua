@@ -18,7 +18,7 @@ local function reskinMerchantItem(item)
 	hl:SetInside()
 
 	icon:SetInside()
-	button.bg = B.ReskinIcon(icon)
+	button.bg = B.ReskinItemIcon(button)
 	B.ReskinIconBorder(button.IconBorder)
 	button.IconOverlay:SetInside()
 	button.IconOverlay2:SetInside()

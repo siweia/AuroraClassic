@@ -124,6 +124,34 @@ do
 		self:SetFont(DB.Font[1], size, DB.Font[3])
 	end
 
+	function B:ReplaceIconString(text)
+		if not text then text = self:GetText() end
+		if not text or text == "" then return end
+
+		local newText, count = gsub(text, "|T([^:]-):[%d+:]+|t", "|T%1:14:14:0:0:64:64:5:59:5:59|t")
+		if count > 0 then self:SetFormattedText("%s", newText) end
+	end
+
+	local function replaceCurrencyDisplay(self)
+		if not self.currencyID then return end
+		local text = GetCurrencyString(self.currencyID, self.amount, self.colorCode, self.abbreviate)
+		local newText, count = gsub(text, "|T([^:]-):[%d+:]+|t", "|T%1:14:14:0:0:64:64:5:59:5:59|t")
+		if count > 0 then self:SetText(newText) end
+	end
+
+	function B:SetCurrenciesHook()
+		if self.currencyFramePool then
+			for frame in self.currencyFramePool:EnumerateActive() do
+				if not frame.hooked then
+					replaceCurrencyDisplay(frame)
+					hooksecurefunc(frame, "SetCurrencyFromID", replaceCurrencyDisplay)
+
+					frame.hooked = true
+				end
+			end
+		end
+	end
+
 	-- Gradient texture
 	local orientationAbbr = {
 		["V"] = "Vertical",
@@ -240,6 +268,54 @@ do
 	function B:ReskinIcon(shadow)
 		self:SetTexCoord(x1, x2, y1, y2)
 		local bg = B.CreateBDFrame(self, .25) -- exclude from opacity control
+		if shadow then B.CreateSD(bg) end
+		return bg
+	end
+
+	local function cropItemTexture(icon)
+		local atlas = icon:GetAtlas()
+		if B:NotSecretValue(atlas) and not atlas then
+			icon:SetTexCoord(x1, x2, y1, y2)
+		end
+	end
+
+	local function restoreItemCrop(icon, ...)
+		-- SetItemButtonTexture resets file textures to this rectangle. Leave atlas and custom coordinates alone.
+		if select("#", ...) ~= 4 or not canaccessallvalues(...) then return end
+		local left, right, top, bottom = ...
+		if left == 0 and right == 1 and top == 0 and bottom == 1 then
+			cropItemTexture(icon)
+		end
+	end
+
+	local function removeItemMask(texture, mask)
+		if not texture then return end
+		for i = 1, texture:GetNumMaskTextures() do
+			if texture:GetMaskTexture(i) == mask then
+				texture:RemoveMaskTexture(mask)
+				return
+			end
+		end
+	end
+
+	function B:CropItemIcon()
+		local icon = GetItemButtonIconTexture(self)
+		if not icon.__auroraItemCrop then
+			if self.Mask then
+				-- ItemButtonMixin:PostOnLoad shares this mask across three textures.
+				removeItemMask(icon, self.Mask)
+				removeItemMask(self:GetNormalTexture(), self.Mask)
+				removeItemMask(self:GetPushedTexture(), self.Mask)
+			end
+			hooksecurefunc(icon, "SetTexCoord", restoreItemCrop)
+			icon.__auroraItemCrop = true
+		end
+		cropItemTexture(icon)
+		return icon
+	end
+
+	function B:ReskinItemIcon(shadow)
+		local bg = B.CreateBDFrame(B.CropItemIcon(self), .25)
 		if shadow then B.CreateSD(bg) end
 		return bg
 	end
@@ -1196,6 +1272,11 @@ end
 local old_SetupTextureCoordinates = BackdropTemplateMixin.SetupTextureCoordinates
 
 function BackdropTemplateMixin:SetupTextureCoordinates()
+	-- Tooltip backdrops can become inaccessible after their initial skin.
+	if B:IsSecretTable(self) then return end
+	local canAccess = self:CanBeAccessedInContext()
+	if B:IsSecretValue(canAccess) or not canAccess then return end
+
 	local width = self:GetWidth()
 	if B:IsSecretValue(width) then return end -- needs review
 	old_SetupTextureCoordinates(self)

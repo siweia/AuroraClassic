@@ -1,17 +1,16 @@
 local _, ns = ...
 local B, C, L, DB = unpack(ns)
 
-local function styleRewardButton(button)
+local function styleRewardButton(button, isItem)
 	if not button or button.styled then return end
 
 	local buttonName = button:GetName()
-	local icon = _G[buttonName.."IconTexture"]
 	local shortageBorder = _G[buttonName.."ShortageBorder"]
 	local count = _G[buttonName.."Count"]
 	local nameFrame = _G[buttonName.."NameFrame"]
 	local border = button.IconBorder
 
-	button.bg = B.ReskinIcon(icon)
+	button.bg = isItem and B.ReskinItemIcon(button) or B.ReskinIcon(_G[buttonName.."IconTexture"])
 	local bg = B.CreateBDFrame(button, .25)
 	bg:SetPoint("TOPLEFT", button.bg, "TOPRIGHT", 1, 0)
 	bg:SetPoint("BOTTOMRIGHT", button.bg, "BOTTOMRIGHT", 105, 0)
@@ -78,7 +77,7 @@ tinsert(C.defaultThemes, function()
 		styleRewardButton(parentFrame.MoneyReward)
 
 		local button = _G[parentName.."Item"..index]
-		styleRewardButton(button)
+		styleRewardButton(button, true)
 		styleRewardRole(button.roleIcon1)
 		styleRewardRole(button.roleIcon2)
 	end)

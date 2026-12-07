@@ -50,15 +50,8 @@ C.themes["Blizzard_Collections"] = function()
 	-- [[ General ]]
 
 	CollectionsJournal.bg = B.ReskinPortraitFrame(CollectionsJournal) -- need this for Rematch skin
-	for i = 1, 6 do
-		local tab = _G["CollectionsJournalTab"..i]
-		if tab then
-			B.ReskinTab(tab)
-			if i ~= 1 then
-				tab:ClearAllPoints()
-				tab:SetPoint("TOPLEFT", _G["CollectionsJournalTab"..(i-1)], "TOPRIGHT", -15, 0)
-			end
-		end
+	for _, tab in ipairs(CollectionsJournal.TabContainer.Tabs) do
+		B.ReskinTab(tab)
 	end
 
 	-- [[ Mounts and pets ]]
@@ -329,7 +322,7 @@ C.themes["Blizzard_Collections"] = function()
 
 	-- Progress bar
 
-	local progressBar = ToyBox.progressBar
+	local progressBar = ToyBox.ProgressTracker
 	progressBar.border:Hide()
 	progressBar:DisableDrawLayer("BACKGROUND")
 

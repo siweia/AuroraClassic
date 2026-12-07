@@ -43,23 +43,17 @@ local function restyleSpellButton(bu)
 	bg:SetPoint("BOTTOMRIGHT", 0, 14)
 end
 
-local function ReskinRewardButton(bu)
+local function ReskinRewardButton(bu, iconSize, isItem)
 	bu.NameFrame:Hide()
-	bu.bg = B.ReskinIcon(bu.Icon)
+	bu.bg = isItem and B.ReskinItemIcon(bu) or B.ReskinIcon(bu.Icon)
 
 	local bg = B.CreateBDFrame(bu, .25)
 	bg:SetPoint("TOPLEFT", bu.bg, "TOPRIGHT", 2, 0)
 	bg:SetPoint("BOTTOMRIGHT", bu.bg, 100, 0)
 	bu.textBg = bg
-end
 
-local function ReskinRewardButtonWithSize(bu, isMapQuestInfo)
-	ReskinRewardButton(bu)
-
-	if isMapQuestInfo then
-		bu.Icon:SetSize(29, 29)
-	else
-		bu.Icon:SetSize(34, 34)
+	if iconSize then
+		bu.Icon:SetSize(iconSize, iconSize)
 	end
 end
 
@@ -100,7 +94,7 @@ tinsert(C.defaultThemes, function()
 	hooksecurefunc("QuestInfo_GetRewardButton", function(rewardsFrame, index)
 		local bu = rewardsFrame.RewardButtons[index]
 		if not bu.styled then
-			ReskinRewardButtonWithSize(bu, rewardsFrame == MapQuestInfoRewardsFrame)
+			ReskinRewardButton(bu, rewardsFrame == MapQuestInfoRewardsFrame and 29 or 34, true)
 			B.ReskinIconBorder(bu.IconBorder)
 
 			bu.styled = true
@@ -109,11 +103,11 @@ tinsert(C.defaultThemes, function()
 
 	MapQuestInfoRewardsFrame.XPFrame.Name:SetShadowOffset(0, 0)
 	for _, name in next, {"HonorFrame", "MoneyFrame", "SkillPointFrame", "XPFrame", "ArtifactXPFrame", "TitleFrame", "WarModeBonusFrame"} do
-		ReskinRewardButtonWithSize(MapQuestInfoRewardsFrame[name], true)
+		ReskinRewardButton(MapQuestInfoRewardsFrame[name], 29)
 	end
 
 	for _, name in next, {"HonorFrame", "SkillPointFrame", "ArtifactXPFrame", "WarModeBonusFrame"} do
-		ReskinRewardButtonWithSize(QuestInfoRewardsFrame[name])
+		ReskinRewardButton(QuestInfoRewardsFrame[name], 34)
 	end
 
 	-- Title Reward
@@ -211,7 +205,6 @@ tinsert(C.defaultThemes, function()
 		QuestInfoDescriptionHeader,
 		QuestInfoObjectivesHeader,
 		QuestInfoRewardsFrame.Header,
-		QuestInfoAccountCompletedNotice,
 	}
 	for _, font in pairs(yellowish) do
 		SetTextColor_Yellow(font)

@@ -27,7 +27,7 @@ C.themes["Blizzard_ItemUpgradeUI"] = function()
 	local itemButton = ItemUpgradeFrame.UpgradeItemButton
 	itemButton.ButtonFrame:Hide()
 	itemButton:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
-	itemButton.bg = B.ReskinIcon(itemButton.icon)
+	itemButton.bg = B.ReskinItemIcon(itemButton)
 	B.ReskinIconBorder(itemButton.IconBorder)
 
 	B.ReskinDropDown(ItemUpgradeFrame.ItemInfo.Dropdown)

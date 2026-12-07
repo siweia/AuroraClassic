@@ -61,7 +61,7 @@ end
 
 local function reskinContainer(container)
 	local button = container.Button
-	button.bg = B.ReskinIcon(button.Icon)
+	button.bg = B.ReskinItemIcon(button)
 	B.ReskinIconBorder(button.IconBorder)
 	button:SetNormalTexture(0)
 	button:SetPushedTexture(0)
@@ -193,7 +193,7 @@ C.themes["Blizzard_ProfessionsCustomerOrders"] = function()
 		for slot in self.reagentSlotPool:EnumerateActive() do
 			local button = slot.Button
 			if button and not button.styled then
-				button.bg = B.ReskinIcon(button.Icon)
+				button.bg = B.ReskinItemIcon(button)
 				B.ReskinIconBorder(button.IconBorder, true, true)
 				if button.SlotBackground then
 					button.SlotBackground:Hide()

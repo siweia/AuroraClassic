@@ -78,6 +78,23 @@ local function reskinDraggedItem(frame)
 	frame.__auroraDraggedItemSkinned = true
 end
 
+local function hideViewerIconDecorations(frame)
+	local icon, outOfRange = frame.Icon, frame.OutOfRange
+	local mask = icon:GetMaskTexture(1)
+	mask:Hide()
+	-- The overlay is unnamed. Only inspect decorative textures, never the spell or range texture.
+	for i = 1, frame:GetNumRegions() do
+		local region = select(i, frame:GetRegions())
+		if region ~= icon and region ~= mask and region ~= outOfRange and region:IsObjectType("Texture") then
+			local atlas = region:GetAtlas()
+			if B:NotSecretValue(atlas) and atlas == "UI-HUD-CoolDownManager-IconOverlay" then
+				region:Hide()
+				break
+			end
+		end
+	end
+end
+
 C.themes["Blizzard_CooldownViewer"] = function()
 	local frame = CooldownViewerSettings
 	if frame then
@@ -125,9 +142,8 @@ C.themes["Blizzard_CooldownViewer"] = function()
 				if not itemFrame.styled then
 					local iconFrame = itemFrame.Icon
 					if iconFrame then
-						local icon, mask, overlay = iconFrame:GetRegions()
-						mask:Hide()
-						overlay:Hide()
+						local icon = iconFrame.Icon
+						hideViewerIconDecorations(iconFrame)
 						iconFrame.bg = B.ReskinIcon(icon, true)
 						icon:SetInside(iconFrame, 5, 5)
 					end
@@ -145,17 +161,14 @@ C.themes["Blizzard_CooldownViewer"] = function()
 				end
 			elseif itemFrame.Icon then
 				if not itemFrame.styled then
-					local icon, mask, overlay = itemFrame:GetRegions()
-					mask:Hide()
-					overlay:Hide()
+					local icon = itemFrame.Icon
+					hideViewerIconDecorations(itemFrame)
 					icon.bg = B.ReskinIcon(icon, true)
 					icon:SetInside(itemFrame, 2, 2)
 
 					local cooldown = itemFrame.Cooldown
 					if cooldown then
 						cooldown:SetInside(icon.bg)
-						cooldown:SetDrawEdge(false)
-						cooldown:SetDrawSwipe(true)
 						cooldown:SetSwipeTexture(DB.bdTex)
 					end
 

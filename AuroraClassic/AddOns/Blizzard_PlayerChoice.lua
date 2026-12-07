@@ -115,8 +115,8 @@ C.themes["Blizzard_PlayerChoice"] = function()
 						-- PlayerChoiceBaseOptionItemRewardTemplate, PlayerChoiceBaseOptionCurrencyContainerRewardTemplate
 						local itemButton = rewardFrame.itemButton
 						if itemButton then
-							B.StripTextures(itemButton, 1)
-							itemButton.bg = B.ReskinIcon((itemButton:GetRegions()))
+							itemButton:GetNormalTexture():SetAlpha(0)
+							itemButton.bg = B.ReskinItemIcon(itemButton)
 							B.ReskinIconBorder(itemButton.IconBorder, true)
 						end
 						-- PlayerChoiceBaseOptionCurrencyRewardTemplate

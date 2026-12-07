@@ -12,9 +12,10 @@ local function reskinQuestIcon(button)
 		button:SetNormalTexture(0)
 		button:SetPushedTexture(0)
 		button:GetHighlightTexture():SetColorTexture(1, 1, 1, .25)
-		local icon = button.icon or button.Icon
-		if icon then
-			button.bg = B.ReskinIcon(icon, true)
+		if button.icon then
+			button.bg = B.ReskinItemIcon(button, true)
+		elseif button.Icon then
+			button.bg = B.ReskinIcon(button.Icon, true)
 		end
 
 		button.styled = true
